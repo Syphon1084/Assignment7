@@ -1,0 +1,247 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{graphicx} % Required for inserting images
+
+\title{Assignment7}
+\author{Emmit Bakay}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Numerical Derivatives}
+Numerical differentiation is a technique that is used to find the derivative of a function when an exact derivative is hard or impossible to find. There are several methods that can be used, depending on the data points and the desired accuracy.
+
+Some commonly used techniques include
+\begin{itemize}
+    \item \textbf{Forward Difference:} Finds the derivative using the function value at the current point and a point slightly ahead.
+    \item \textbf{Backward Difference:} Finds the derivative using the current point and one slightly behind.
+    \item \textbf{Central Difference:} Uses points on both sides of the current point and tends to provide better accuracy than the previous two.
+    \item \textbf{Higher-Order Difference:} Uses additional function evaluations to produce more accurate approximations of the derivative.
+\end{itemize}
+
+\subsection{Taylor Expansion}
+Starting with the Taylor expansion of a function around $x$:
+\[
+f(x+h)=f(x)+hf'(x)+\frac{h^2}{2!}f''(x)+\frac{h^3}{3!}f'''(x)+\cdots
+\]
+
+Similarly, expanding around $x-h$ gives:
+\[
+f(x-h)=f(x)-hf'(x)+\frac{h^2}{2!}f''(x)-\frac{h^3}{3!}f'''(x)+\cdots
+\]
+
+\subsection{Central Difference Scheme}
+Subtracting the second Taylor expansion from the first gives:
+\[
+f(x+h)-f(x-h)=2hf'(x)+\frac{h^3}{3}f'''(x)+\cdots
+\]
+Dividing both sides by $2h$:
+\[
+\frac{f(x+h)-f(x-h)}{2h}=f'(x)+\frac{h^2}{6}f'''(x)+\cdots
+\]
+Therefore, the central difference approximation is:
+\[
+f'(x)\approx\frac{f(x+h)-f(x-h)}{2h}
+\]
+
+The central difference scheme has an error of order $O(h^2)$, this means that its error decreases as the square of the step size
+
+\subsection{Third-Order Difference Scheme}
+TO derive a third-order scheme, we use four Taylor expansions:
+\[
+f(x)
+\]
+\[
+f(x+h)=f(x)+hf'(x)+\frac{h^2}{2}f''(x)+\frac{h^3}{6}f'''(x)+\cdots
+\]
+\[
+f(x+2h)=f(x)+2hf'(x)+2h^2f''(x)+\frac{4h^3}{3}f'''(x)+\cdots
+\]
+\[
+f(x+3h)=f(x)+3hf'(x)+\frac{9h^2}{2}f''(x)+\frac{9h^3}{2}f'''(x)+\cdots
+\]
+We combine these expansions using this expression:
+\[
+-11f(x)+18f(x+h)-9f(x+2h)+2f(x+3h)
+\]
+Substituting the Taylor expansions and collecting terms causes the constant, second derivative, and third derivative terms to cancel, resulting in the expression:
+\[
+6hf'(x)+O(h^4)
+\]
+Dividing by $6h$ gives the third order accurate approximation:
+\[
+f'(x)\approx\frac{-11f(x)+18f(x+h)-9f(x+2h)+2f(x+3h)}{6h}
+\]
+This method has an error of roughly $O(h^3)$, making it more accurate than the central scheme for small enough step sizes.
+
+\subsection{Comparison of Methods}
+The different numerical differentiation methods can be compared based on accuracy and the points used.
+\begin{itemize}
+    \item Forward and backward differences have and error of $O(h)$
+    \item Central differences have an error of $O(h^2)$
+    \item Third Order forward difference has an error of $O(h^3)$
+\end{itemize}
+Overall, central and higher-order difference methods generally have better accuracy than forward and backward differences. However, by using small step sizes it can increase round off errors and so the step size must be determined carefully.
+
+
+\section{Damped Harmonic Oscillator}
+A damped harmonic oscillator is a system that a mass atached to a spring experiences a damping force. The damping force causes the oscillations to decrease over time depending on the damping coefficient.
+
+The equations of motion are:
+\[
+\frac{dy}{dt}=v
+\]
+\[
+\frac{dv}{dt}=-\frac{k}{m}y-\frac{C_2}{m}v
+\]
+The given values are:
+\[
+m=2,\quad k=3,\quad y(0)=2,\quad v(0)=0
+\]
+The code runs from $t=0$ to $t=20$ seconds using a time step of $\Delta t=0.01$ seconds.
+\subsection{Eulers Method}
+Euler's Method is used to solve the two differential equations.
+The position is updated using:
+\[
+y_{n+1}=y_n+v_n\Delta t
+\]
+The velocity is updated using:
+\[
+v_{n+1}=v_n+\left(-\frac{k}{m}y_n-\frac{C_2}{m}v_n\right)\Delta t
+\]
+These are repeated for each time step to find the position and velocity of the oscillator
+\subsection{No Damping}
+For the first simulation where:
+\[
+C_2=0
+\]
+The oscillator continues to move back and forth as it has no damping force.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]
+{harmonic_undamped.png}
+\caption{Harmonic oscillator with no damping.}
+\end{figure}
+
+\subsection{Critical Damping}
+For critical damping the coefficient is:
+\[
+C_2=2\sqrt{mk}=4.899
+\]
+In this case the system returns to equilibrium position as quick as possible without oscillating.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]
+{harmonic_critical.png}
+\caption{Critically damped harmonic oscillator.}
+\end{figure}
+
+\subsection{Under damping}
+For under damping, the coefficient is:
+\[
+C_2=2
+\]
+This damping coefficient is smaller than the critical value, however it continues back and forth but its amplitude decreases over time as energy is lost.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]
+{harmonic_underdamped.png}
+\caption{Underdamped harmonic oscillator.}
+\end{figure}
+
+\subsection{Over damping}
+For overdamped simulation, the damping coefficient is:
+\[
+C_2=7
+\]
+
+The damping force is greater than the critical force. As such the system returns to equilibrium without oscillating but takes longer than the critical.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]
+{harmonic_overdamped.png}
+\caption{Overdamped harmonic oscillator.}
+\end{figure}
+
+\subsection{Comparison and Discussion}
+The four simulations show how the damping coefficient affects the motion of a harmonic oscillator. The undamped system continues to oscillate with constant amplitude, while the under damped system oscillates with decreasing amplitude. Both the critically damped and over damped systems return to equilibrium quickly without oscillating while the critically damped system returns quicker then the over damped system.
+Overall, increasing the damping coefficient changes the system from continuous oscillations to a gradual return to equilibrium. This shows Euler's method can be used to solve differential equations and model behavior of physical systems.
+
+\section{Cycling Without Drag}
+The motion of a cyclist without air resistance or other drag forces can be found using Newtons second law:
+\[
+F=m\frac{dv}{dt}
+\]
+Power is defined as force multiplied by velocity
+\[
+P=Fv
+\]
+Solving for force gives:
+\[
+F=\frac{P}{v}
+\]
+Substituting into Newtons second law gives the equation:
+\[
+m\frac{dv}{dt}=\frac{P}{v}
+\]
+Rearranging:
+\[
+\frac{dv}{dt}=\frac{P}{mv}
+\]
+The values for this code are:
+\[
+v_0=4\text{ m/s}
+\]
+\[
+m=70\text{ kg}
+\]
+\[
+P=400\text{ W}
+\]
+\[
+\Delta t=0.1\text{ s}
+\]
+The simulation starts at $t=0$ and ends at$t=200$ seconds
+\subsection{Euler's Method}
+Euler's method is used to find the cyclists velocity over time, having the general equation as:
+\[
+v_{n+1}=v_n+\frac{dv}{dt}\Delta t
+\]
+By substituting the equation of motion:
+\[
+v_{n+1}=v_n+\frac{P}{mv_n}\Delta t
+\]
+The program begins with $v_0=4$ m/s and repeatedly finds the next velocity
+
+\subsection{Results and Discussion}
+The program shows that the cyclists velocity increases continuously over the 200 second period. To begin with, the cyclist accelerates relatively quickly but as velocity increases, acceleration decreases as the acceleration is inversely proportional to velocity.
+This can be found using the differential equation:
+\[
+v\,dv=\frac{P}{m}dt
+\]
+By integrating and applying the initial conditions it gives:
+\[
+v(t)=\sqrt{v_0^2+\frac{2Pt}{m}}
+\]
+And at 200 second, the velocity is:
+\[
+v(200)=\sqrt{4^2+\frac{2(400)(200)}{70}}
+\]
+\[
+v(200)\approx48.83\text{ m/s}
+\]
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]
+{bicycle.png}
+\caption{Cyclist velocity versus time without drag.}
+\end{figure}
+
+Overall, the program shows how a constant power output causes the cyclists velocity to increase while the acceleration gradually decreases. Since drag is ignored there is no opposing force limiting the cyclists speed.
+\end{document}
